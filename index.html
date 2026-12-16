@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>MAISON DASH 3D — French Runner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-wrap"><canvas id="game"></canvas>
+<header class="hud hidden" id="hud"><div class="pill">🏆 <span id="score">0</span></div><div class="pill">🪙 <span id="coins">0</span></div><div class="pill">📏 <span id="distance">0</span> m</div><div class="pill">⭐ Lv.<span id="level">1</span></div><button id="pauseBtn">Ⅱ</button></header>
+<section id="menu" class="screen"><div class="panel hero"><div class="eyebrow">3D FRENCH LEARNING RUNNER</div><h1>MAISON<br><span>DASH</span></h1><p>วิ่งสำรวจบ้าน • เก็บเหรียญ • ฝึกคำศัพท์ภาษาฝรั่งเศส</p><button class="primary" id="startBtn">▶ เริ่มเกม</button><div class="menu-row"><button id="charBtn">🧑 เลือกตัวละคร</button><button id="howBtn">❔ วิธีเล่น</button><button id="teacherBtn">📚 ครูผู้สอน</button><button id="leaderBtn">🏆 ตารางคะแนน</button></div><small>French • La maison et les objets</small></div></section>
+<section id="question" class="screen hidden"><div class="panel question-panel"><div class="eyebrow">BONUS KNOWLEDGE</div><div class="q-meta"><span id="qLevel">ระดับง่าย</span><span>⏱ <b id="qTimer">15</b>s</span></div><h2 id="qText">คำถาม</h2><div id="answers" class="answers"></div><p id="qFeedback"></p></div></section>
+<section id="pause" class="screen hidden"><div class="panel"><h2>พักเกม</h2><button class="primary" id="resumeBtn">เล่นต่อ</button><button id="quitBtn">กลับเมนู</button></div></section>
+<section id="gameover" class="screen hidden"><div class="panel"><div class="eyebrow">RUN COMPLETE</div><h2>จบการวิ่ง!</h2><div class="results" id="results"></div><input id="playerName" maxlength="16" placeholder="ชื่อผู้เล่น"><button class="primary" id="saveScoreBtn">บันทึกคะแนน</button><button id="againBtn">เล่นอีกครั้ง</button><button id="homeBtn">เมนูหลัก</button></div></section>
+<section id="how" class="screen hidden"><div class="panel"><h2>วิธีเล่น</h2><p>← → หรือปัดซ้าย/ขวา เพื่อเปลี่ยนเลน</p><p>Space / ปัดขึ้น / ปุ่ม ▲ เพื่อกระโดด</p><p>หลบกล่องและสิ่งกีดขวาง เก็บเหรียญให้ได้มากที่สุด</p><p>เมื่อเจอคำถาม เลือกคำตอบภาษาฝรั่งเศสให้ถูกเพื่อรับ Knowledge Score</p><button class="primary" id="howClose">เข้าใจแล้ว</button></div></section>
+<section id="characters" class="screen hidden"><div class="panel"><h2>เลือกตัวละคร</h2><div class="chars"><button data-char="0">🐱<small>Chat</small></button><button data-char="1">🐰<small>Lapin</small></button><button data-char="2">🦊<small>Renard</small></button></div><p id="charStatus"></p><button class="primary" id="charClose">ยืนยัน</button></div></section>
+<section id="leaderboard" class="screen hidden"><div class="panel"><h2>🏆 Leaderboard</h2><div id="leaderRows"></div><button class="primary" id="leaderClose">ปิด</button></div></section>
+<section id="teacher" class="screen hidden"><div class="panel teacher-panel"><h2>📚 Teacher Mode</h2><p>จัดการคลังคำถาม (บันทึกในอุปกรณ์นี้)</p><div class="teacher-tools"><button id="addQuestion">＋ เพิ่มข้อ</button><button id="exportQuestions">ส่งออก JSON</button><label class="filebtn">นำเข้า JSON<input type="file" id="importQuestions" accept=".json,application/json"></label></div><div id="questionList"></div><button class="primary" id="teacherClose">เสร็จสิ้น</button></div></section>
+<div class="touch-controls hidden" id="touch"><button data-move="left">◀</button><button data-move="jump">▲</button><button data-move="right">▶</button></div>
+<div id="toast"></div>
+</div><script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script src="game.js"></script></body></html>
